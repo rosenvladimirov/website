@@ -185,12 +185,10 @@ odoo.define('website_sale.website_sale', function (require) {
         $(oe_website_sale).on("change", ".oe_cart input.js_quantity[data-product-id]", function () {
           var $input = $(this);
             if ($input.data('update_change')) {
-                console.log($input);
                 return;
             }
           var value = parseInt($input.val() || 0, 10);
           if (isNaN(value)) {
-                console.log(value);
               value = 1;
           }
           var $dom = $(this).closest('tr');
