@@ -16,7 +16,8 @@ class ProductTemplate(models.Model):
 
     def __init__(self, pool, cr):
         cr.execute("SELECT set_limit(0.2);")
-        return super(ProductTemplate, self).__init__(pool, cr)
+        super(ProductTemplate, self).__init__(pool, cr)
+
 
 class ProductTemplateRang(models.Model):
     _name = "product.template.rang"
