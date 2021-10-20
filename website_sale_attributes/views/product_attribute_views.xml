@@ -7,7 +7,7 @@
         <field name="inherit_id" ref="product.attribute_tree_view"/>
         <field name="arch" type="xml">
             <field name="create_variant" position="after">
-                <field name="website_published" widget="boolean_toggle"/>
+                <field name="website_variant" groups="base.group_no_one"/>
             </field>
         </field>
     </record>
@@ -17,15 +17,9 @@
         <field name="model">product.attribute</field>
         <field name="inherit_id" ref="product.product_attribute_view_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//form/group" position="before">
-                <div class="oe_button_box" name="button_box">
-                    <button name="website_publish_button"
-                            class="oe_stat_button"
-                            type="object" icon="fa-globe">
-                        <field name="website_published" widget="website_button"/>
-                    </button>
-                </div>
-            </xpath>
+            <field name="create_variant" position="after">
+                <field name="website_variant" groups="base.group_no_one"/>
+            </field>
         </field>
     </record>
 
@@ -35,7 +29,7 @@
         <field name="inherit_id" ref="product.product_attribute_value_view_tree"/>
         <field name="arch" type="xml">
             <field name="name" position="after">
-                <field name="website_published" widget="boolean_toggle"/>
+                <field name="website_variant" groups="base.group_no_one"/>
             </field>
         </field>
     </record>
@@ -45,7 +39,7 @@
         <field name="inherit_id" ref="product.variants_tree_view"/>
         <field name="arch" type="xml">
             <field name="name" position="after">
-                <field name="website_published" widget="boolean_toggle"/>
+                <field name="website_variant" groups="base.group_no_one"/>
             </field>
         </field>
     </record>

@@ -15,7 +15,7 @@ class Website(models.Model):
         langs = []
         if req is None:
             req = request.httprequest
-        default = self.get_current_website().default_lang_code
+        default = self.sudo().get_current_website().default_lang_code
         shorts = []
 
         def get_url_localized(router, lang):

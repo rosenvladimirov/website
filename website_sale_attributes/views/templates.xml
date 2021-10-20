@@ -1,36 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <template id="products_attributes" inherit_id="website_sale.products_attributes">
-            <xpath expr="//t[@t-if=&quot;a.type == &apos;select&apos;&quot;]//t[@t-foreach='a.value_ids']/option" position="attributes">
-                <attribute name="t-if">attr_values_used &amp; v</attribute>
-            </xpath>
-            <xpath expr="//t[@t-if=&quot;a.type == &apos;radio&apos;&quot;]//t[@t-foreach='a.value_ids']/li" position="attributes">
-                <attribute name="t-if">attr_values_used &amp; v</attribute>
-            </xpath>
-            <xpath expr="//t[@t-if=&quot;a.type == &apos;color&apos;&quot;]//t[@t-foreach='a.value_ids']/label" position="attributes">
-                <attribute name="t-if">attr_values_used &amp; v</attribute>
-            </xpath>
-    </template>
-    <template id="price_variants" inherit_id="sale.variants">
-        <xpath expr="//span[@t-if=&quot;value_id.price_extra&quot;" position="replace">
-            <span t-if="value_id.price_extra" class="badge badge-pill badge-secondary">
-                <!--
-                    price_extra is displayed as catalog price instead of
-                    price after pricelist because it is impossible to
-                    compute. Indeed, the pricelist rule might depend on the
-                    selected variant, so the price_extra will be different
-                    depending on the selected combination. The price of an
-                    attribute is therefore variable and it's not very
-                    accurate to display it.
-                 -->
-                <t t-esc="value_id.price_extra > 0 and '+' or '-'"/>
-                <span t-esc="abs(value_id.price_extra)" class="variant_price_extra" style="white-space: nowrap;"
-                    t-options='{
-                        "widget": "monetary",
-                        "from_currency": product.currency_id,
-                        "display_currency": (pricelist or product).currency_id
-                    }'/>
-            </span>
+    <template id="assets_frontend" inherit_id="website.assets_frontend" name="Shadows">
+        <xpath expr="." position="inside">
+            <link rel='stylesheet' href='/website_sale_attributes/static/src/less/website_sale_attributes.less'/>
         </xpath>
     </template>
     <template id="option_attributes_filters" name="Filters &amp; Attributes in usage">
